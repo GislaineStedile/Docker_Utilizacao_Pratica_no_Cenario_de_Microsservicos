@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  mysqlsrv:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: "senha123123"
+      MYSQL_DATABASE: "testedb"
+    ports:
+      - "3307:3306"
+    volumes:
+    - "C:/Users/SAMSUNG/OneDrive/Documents/Docker_Utilizacao_Pratica_no_Cenario_de_Microsservicos/mysql:/var/lib/mysql"
+
+    networks:
+      - minha-rede
+
+  adminer:
+    image: adminer
+    ports:
+      - 8080:8080
+    networks:
+      - minha-rede
+
+networks:
+  minha-rede:
+    driver: bridge
